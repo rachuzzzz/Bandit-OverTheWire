@@ -3,7 +3,7 @@
 ## Overview
 This repository tracks my progress through the [Bandit wargame challenges](https://overthewire.org/wargames/bandit/), including passwords, concepts learned, and command syntax.
 
-**Current Progress:** Level 8 completed ✅
+**Current Progress:** Level 12 completed ✅
 
 ---
 
@@ -157,7 +157,117 @@ grep -i "millionth" data.txt
 
 ---
 
-### Level 8 → Level 9: [Next Challenge]
+### Level 8 → Level 9: Finding Unique Lines
+**Password:** `4CKMh1JI91bUIZZPXDqGanal4xvAg0JM`
+
+#### 🎯 Concept: sort and uniq Commands
+Find lines that appear only once in a file by sorting and filtering duplicates.
+
+#### 💻 Syntax
+```bash
+sort filename | uniq -u          # Show only unique lines (lines that occur once)
+sort filename | uniq -c          # Count occurrences of each line
+sort filename | uniq -d          # Show only duplicate lines
+```
+
+#### 🎯 Challenge Solution
+```bash
+sort data.txt | uniq -u
+```
+
+#### Explanation
+- `sort data.txt` - Sort all lines alphabetically (required for uniq to work properly)
+- `|` - Pipe operator (sends output of sort to uniq)
+- `uniq -u` - Show only unique lines (lines that appear exactly once)
+
+**Use Case:** Finding unique entries in files with many duplicate lines.
+
+---
+
+### Level 9 → Level 10: Extracting Strings from Binary Files
+**Password:** `FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey`
+
+#### 🎯 Concept: strings Command with grep Filtering
+Extract human-readable text from binary files and filter for specific patterns.
+
+#### 💻 Syntax
+```bash
+strings filename                 # Extract all human-readable strings
+strings filename | grep pattern  # Filter extracted strings by pattern
+strings -n <num> filename        # Only show strings of minimum length
+```
+
+#### 🎯 Challenge Solution
+```bash
+strings data.txt | grep "==="
+```
+
+#### Explanation
+- `strings data.txt` - Extract all human-readable text from the binary file
+- `|` - Pipe the output to grep
+- `grep "==="` - Filter for lines containing "===" characters
+- The password was preceded by several '=' characters as mentioned in the challenge
+
+**Use Case:** Analyzing binary files, executables, or corrupted files to find embedded text or passwords.
+
+---
+
+### Level 10 → Level 11: Base64 Decoding
+**Password:** `dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr`
+
+#### 🎯 Concept: base64 Command
+Decode base64 encoded data to reveal the original content.
+
+#### 💻 Syntax
+```bash
+base64 -d filename               # Decode base64 from file
+echo "encoded_string" | base64 -d # Decode base64 from string
+base64 filename                  # Encode to base64
+```
+
+#### 🎯 Challenge Solution
+```bash
+strings data.txt | base64 -d
+```
+
+#### Explanation
+- `strings data.txt` - Extract readable text from the file
+- `|` - Pipe the base64 encoded text to base64 command
+- `base64 -d` - Decode the base64 data back to original text
+- `-d` flag stands for "decode"
+
+**Use Case:** Decoding encoded data, handling data transmission formats, or revealing hidden content.
+
+---
+
+### Level 11 → Level 12: ROT13 Cipher Decoding
+**Password:** `7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4`
+
+#### 🎯 Concept: ROT13 Cipher
+ROT13 is a simple letter substitution cipher that replaces each letter with the letter 13 positions after it in the alphabet.
+
+#### 💻 Traditional Command-Line Approach
+```bash
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'    # ROT13 decode using tr command
+echo "encoded_text" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+```
+
+#### 🌐 Alternative: CyberChef Method
+- Use [CyberChef](https://gchq.github.io/CyberChef/) online tool
+- Apply "ROT13" operation to decode the cipher text
+- Useful for quick decoding and testing different rotations
+
+#### Explanation
+- `tr` command translates characters from one set to another
+- `'A-Za-z'` - Source character set (all letters)
+- `'N-ZA-Mn-za-m'` - Target character set (shifted by 13 positions)
+- ROT13 is its own inverse (applying it twice returns original text)
+
+**Use Case:** Decoding simple substitution ciphers, obfuscated text, or basic cryptographic challenges.
+
+---
+
+### Level 12 → Level 13: [Next Challenge]
 **Password:** `[To be added]`
 
 ---
@@ -172,6 +282,11 @@ grep -i "millionth" data.txt
 | `file` | Identify file type | Works on any file |
 | `find` | Search for files | `-type`, `-size`, `-user`, `-group` |
 | `grep` | Search text patterns | `-i` (case-insensitive), `-n` (line numbers) |
+| `sort` | Sort lines in files | Alphabetical by default |
+| `uniq` | Filter duplicate lines | `-u` (unique only), `-c` (count), `-d` (duplicates only) |
+| `strings` | Extract readable text from binary files | `-n` (minimum length) |
+| `base64` | Encode/decode base64 data | `-d` (decode) |
+| `tr` | Translate/substitute characters | Character set mapping for ciphers |
 
 ---
 
@@ -198,8 +313,8 @@ grep -i "millionth" data.txt
 ## 📊 Progress Tracker
 
 ```
-Levels Completed: 8/34
-Progress: ████████░░░░░░░░░░░░░░░░░░ 23.5%
+Levels Completed: 12/34
+Progress: ████████████░░░░░░░░░░░░ 35.3%
 ```
 
 ---
